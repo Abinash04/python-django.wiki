@@ -16,10 +16,11 @@ Create Table Error:  An error occurred (ValidationException) when calling the Cr
 Create Table Error:  An error occurred (ValidationException) when calling the CreateTable operation: 1 validation error detected: Value '[KeySchemaElement(attributeName=EEID, keyType=HASH), KeySchemaElement(attributeName=Full Name, keyType=RANGE), KeySchemaElement(attributeName=Job Title, keyType=RANGE), KeySchemaElement(attributeName=Department, keyType=RANGE), KeySchemaElement(attributeName=Business Unit, keyType=RANGE), KeySchemaElement(attributeName=Gender, keyType=RANGE), KeySchemaElement(attributeName=Age, keyType=RANGE), KeySchemaElement(attributeName=Hire Date, keyType=RANGE), KeySchemaElement(attributeName=Annual Salary, keyType=RANGE), KeySchemaElement(attributeName=Bonus %, keyType=RANGE), KeySchemaElement(attributeName=City, keyType=RANGE), KeySchemaElement(attributeName=Exit Date, keyType=RANGE)]' at 'keySchema' failed to satisfy constraint: Member must have length less than or equal to 2
 ``
 
-``
-FIX:
-had to remove all the columns and have only 2 columns:
 
+# FIX:
+### had to remove all the columns and have only 2 columns:
+
+```
 create_table_response:{'TableDescription': {'AttributeDefinitions': [{'AttributeName': 'EEID', 'AttributeType': 'S'}, {'AttributeName': 'Full_Name', 'AttributeType': 'S'}], 'TableName': 'employee-db', 'KeySchema': [{'AttributeName': 'EEID', 'KeyType': 'HASH'}, {'AttributeName': 'Full_Name', 'KeyType': 'RANGE'}], 'TableStatus': 'CREATING', 'CreationDateTime': datetime.datetime(2024, 4, 9, 22, 10, 29, 419000, tzinfo=tzlocal()), 'ProvisionedThroughput': {'NumberOfDecreasesToday': 0, 'ReadCapacityUnits': 5, 'WriteCapacityUnits': 5}, 'TableSizeBytes': 0, 'ItemCount': 0, 'TableArn': 'arn:aws:dynamodb:us-east-1:471112730019:table/employee-db', 'TableId': 'ca053c62-9d11-4829-9e35-eb8c7db82f61', 'DeletionProtectionEnabled': False}, 'ResponseMetadata': {'RequestId': 'TNVNKL9G4AG3R5A03A8GJP4PJNVV4KQNSO5AEMVJF66Q9ASUAAJG', 'HTTPStatusCode': 200, 'HTTPHeaders': {'server': 'Server', 'date': 'Tue, 09 Apr 2024 16:40:29 GMT', 'content-type': 'application/x-amz-json-1.0', 'content-length': '618', 'connection': 'keep-alive', 'x-amzn-requestid': 'TNVNKL9G4AG3R5A03A8GJP4PJNVV4KQNSO5AEMVJF66Q9ASUAAJG', 'x-amz-crc32': '2213307918'}, 'RetryAttempts': 0}}
 Table employee-db Created Successfully
-``
+```
